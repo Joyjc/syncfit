@@ -1,1418 +1,277 @@
-:root {
-    --ink: #172033;
-    --muted: #8992a5;
-    --line: #e9edf4;
-    --navy: #101827;
-    --blue: #4169e1;
-    --yellow: #f6bc45;
-    --mint: #57c8a4;
-    --purple: #9b8bed;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    min-width: 320px;
-    background: #f7f9fc;
-    color: var(--ink);
-    font-family: Arial, Helvetica, sans-serif;
-}
-
-button,
-input,
-select {
-    font: inherit;
-}
-
-button {
-    border: 0;
-    cursor: pointer;
-}
-
-.hidden {
-    display: none !important;
-}
-
-.app-shell {
-    display: flex;
-    min-height: 100vh;
-}
-
-.sidebar {
-    position: fixed;
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    width: 252px;
-    min-height: 100vh;
-    padding: 28px 17px 20px;
-    color: #d9e2f0;
-    background: var(--navy);
-}
-
-.brand-block {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    padding: 0 12px 31px;
-    border-bottom: 1px solid rgba(255, 255, 255, .08);
-}
-
-.brand-symbol {
-    display: grid;
-    width: 36px;
-    height: 36px;
-    place-items: center;
-    color: #fff;
-    border-radius: 11px;
-    background: linear-gradient(145deg, #6c88ec, #3c5acc);
-    font-size: 18px;
-}
-
-.brand-block strong {
-    display: block;
-    color: #fff;
-    font-size: 21px;
-}
-
-.brand-block strong span {
-    color: #82a0ff;
-}
-
-.brand-block small {
-    display: block;
-    margin-top: 3px;
-    color: #77849b;
-    font-size: 10px;
-}
-
-.close-sidebar {
-    display: none;
-    margin-left: auto;
-    color: #fff;
-    background: none;
-    font-size: 25px;
-}
-
-.sidebar-label {
-    margin: 30px 13px 10px;
-    color: #63728d;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 1.3px;
-}
-
-.main-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.nav-button {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    width: 100%;
-    padding: 12px 14px;
-    color: #9caac0;
-    border-radius: 8px;
-    background: transparent;
-    text-align: left;
-    font-size: 13px;
-    transition: .2s ease;
-}
-
-.nav-button:hover,
-.nav-button.active {
-    color: #fff;
-    background: #1d2e58;
-}
-
-.nav-button.active {
-    box-shadow: inset 3px 0 #78a0ff;
-}
-
-.nav-icon {
-    width: 19px;
-    color: #91a8d7;
-    font-size: 18px;
-    text-align: center;
-}
-
-.nav-count {
-    margin-left: auto;
-    padding: 2px 7px;
-    color: #aebffe;
-    border-radius: 9px;
-    background: #2b4077;
-    font-size: 10px;
-}
-
-.sidebar-tip {
-    margin-top: auto;
-    padding: 15px;
-    border: 1px solid rgba(131, 158, 224, .18);
-    border-radius: 13px;
-    background: linear-gradient(
-        145deg,
-        rgba(38, 56, 104, .72),
-        rgba(25, 38, 76, .4)
-    );
-}
-
-.tip-spark {
-    display: grid;
-    width: 26px;
-    height: 26px;
-    place-items: center;
-    margin-bottom: 10px;
-    color: #f8c55d;
-    border-radius: 8px;
-    background: rgba(246, 188, 69, .13);
-}
-
-.sidebar-tip strong {
-    display: block;
-    color: #fff;
-    font-size: 12px;
-}
-
-.sidebar-tip p {
-    margin: 7px 0 12px;
-    color: #94a4c2;
-    font-size: 10px;
-    line-height: 1.55;
-}
-
-.sidebar-tip button {
-    padding: 0;
-    color: #9db7ff;
-    background: none;
-    font-size: 10px;
-    font-weight: 700;
-}
-
-.profile-mini {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    margin-top: 22px;
-    padding: 13px 4px 0;
-    border-top: 1px solid rgba(255, 255, 255, .08);
-}
-
-.profile-mini strong {
-    display: block;
-    max-width: 135px;
-    overflow: hidden;
-    color: #dfe7f7;
-    font-size: 10px;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.profile-mini small {
-    display: block;
-    margin-top: 3px;
-    color: #687791;
-    font-size: 9px;
-}
-
-.profile-mini button {
-    margin-left: auto;
-    color: #7886a1;
-    background: none;
-}
-
-.avatar {
-    display: grid;
-    flex: 0 0 auto;
-    width: 36px;
-    height: 36px;
-    place-items: center;
-    color: #fff;
-    border-radius: 50%;
-    font-size: 11px;
-    font-weight: 800;
-}
-
-.avatar-large {
-    width: 48px;
-    height: 48px;
-    font-size: 13px;
-}
-
-.avatar-me {
-    background: linear-gradient(145deg, #ef9b88, #d35e73);
-}
-
-.avatar-coral {
-    background: linear-gradient(145deg, #ef9a83, #dc6970);
-}
-
-.avatar-blue {
-    background: linear-gradient(145deg, #6b91ef, #4168d3);
-}
-
-.avatar-purple {
-    background: linear-gradient(145deg, #ae95e8, #7b6ac8);
-}
-
-.avatar-green {
-    background: linear-gradient(145deg, #65cba1, #3ca77d);
-}
-
-.content-area {
-    flex: 1;
-    min-width: 0;
-    margin-left: 252px;
-}
-
-.topbar {
-    display: flex;
-    align-items: center;
-    height: 72px;
-    padding: 0 48px;
-    border-bottom: 1px solid var(--line);
-    background: #fff;
-}
-
-.crumbs {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: #9aa4b5;
-    font-size: 11px;
-}
-
-.crumbs i {
-    color: #d0d6df;
-    font-style: normal;
-}
-
-.crumbs strong {
-    color: #48546a;
-}
-
-.top-actions {
-    display: flex;
-    align-items: center;
-    gap: 23px;
-    margin-left: auto;
-}
-
-.icon-button {
-    position: relative;
-    color: #8994a8;
-    background: none;
-    font-size: 21px;
-}
-
-.notification b {
-    position: absolute;
-    top: -2px;
-    right: -5px;
-    display: grid;
-    width: 13px;
-    height: 13px;
-    place-items: center;
-    color: #fff;
-    border: 2px solid #fff;
-    border-radius: 50%;
-    background: #ef7782;
-    font-size: 7px;
-}
-
-.top-profile {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: #4a566c;
-    font-size: 11px;
-    font-weight: 600;
-}
-
-.top-profile .avatar {
-    width: 29px;
-    height: 29px;
-    font-size: 9px;
-}
-
-.mobile-menu {
-    display: none;
-}
-
-.page-content {
-    max-width: 1500px;
-    margin: 0 auto;
-    padding: 43px 48px 60px;
-}
-
-.page-heading {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 32px;
-}
-
-.overline {
-    margin: 0 0 7px;
-    color: #9ca7b9;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 1.3px;
-}
-
-.page-heading h1 {
-    margin: 0;
-    color: #172033;
-    font-size: 27px;
-    letter-spacing: -1px;
-}
-
-.page-heading h1 span {
-    color: #f0ba43;
-}
-
-.heading-subtitle {
-    margin: 8px 0 0;
-    color: #8b96a8;
-    font-size: 12px;
-}
-
-.primary-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 11px 17px;
-    color: #fff;
-    border-radius: 8px;
-    background: #4169e1;
-    box-shadow: 0 8px 16px rgba(65, 105, 225, .18);
-    font-size: 11px;
-    font-weight: 700;
-}
-
-.primary-button span {
-    font-size: 18px;
-}
-
-.metric-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
-    margin-bottom: 19px;
-}
-
-.metric-card {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    min-height: 112px;
-    padding: 20px;
-    overflow: hidden;
-    border: 1px solid transparent;
-    border-radius: 12px;
-    background: #fff;
-}
-
-.tone-blue {
-    border-color: #e4eaff;
-}
-
-.tone-mint {
-    border-color: #dff4ed;
-}
-
-.tone-yellow {
-    border-color: #f5ebd0;
-}
-
-.tone-purple {
-    border-color: #ebe7fb;
-}
-
-.metric-icon {
-    display: grid;
-    flex: 0 0 auto;
-    width: 40px;
-    height: 40px;
-    place-items: center;
-    color: #fff;
-    border-radius: 11px;
-    background: var(--blue);
-    font-size: 20px;
-}
-
-.tone-mint .metric-icon {
-    background: var(--mint);
-}
-
-.tone-yellow .metric-icon {
-    background: var(--yellow);
-}
-
-.tone-purple .metric-icon {
-    background: var(--purple);
-}
-
-.metric-copy p {
-    margin: 0 0 6px;
-    color: #8994a6;
-    font-size: 10px;
-}
-
-.metric-copy strong {
-    display: block;
-    color: #1c2638;
-    font-size: 23px;
-}
-
-.metric-copy small {
-    display: block;
-    margin-top: 5px;
-    color: #91a0ad;
-    font-size: 9px;
-}
-
-.metric-copy small span {
-    color: #48b991;
-}
-
-.metric-dots {
-    position: absolute;
-    top: 17px;
-    right: 16px;
-    color: #bbc3cf;
-    font-size: 11px;
-}
-
-.dashboard-grid {
-    display: grid;
-    grid-template-columns: minmax(320px, 1.08fr) minmax(350px, 1fr);
-    gap: 19px;
-}
-
-.panel {
-    min-width: 0;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: #fff;
-    box-shadow: 0 3px 15px rgba(30, 50, 90, .025);
-}
-
-.students-panel,
-.appointments-panel,
-.activity-panel {
-    padding: 23px 24px;
-}
-
-.detail-panel {
-    padding: 0;
-    overflow: hidden;
-}
-
-.panel-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 18px;
-}
-
-.panel-header h2,
-.detail-panel h2 {
-    margin: 0;
-    color: #1c2638;
-    font-size: 16px;
-}
-
-.text-button {
-    padding: 3px 0;
-    color: #4169e1;
-    background: none;
-    font-size: 10px;
-    font-weight: 700;
-}
-
-.search-field {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 0 12px;
-    border: 1px solid #e8ecf2;
-    border-radius: 8px;
-    background: #fafbfd;
-}
-
-.search-field span {
-    color: #97a4b8;
-    font-size: 23px;
-}
-
-.search-field input {
-    width: 100%;
-    padding: 10px 0;
-    border: 0;
-    outline: 0;
-    color: #2b374c;
-    background: transparent;
-    font-size: 11px;
-}
-
-.student-list {
-    margin-top: 12px;
-}
-
-.student-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    padding: 10px 8px;
-    border-radius: 8px;
-    background: transparent;
-    text-align: left;
-}
-
-.student-row:hover,
-.student-row.selected {
-    background: #f5f7fd;
-}
-
-.student-row.selected {
-    box-shadow: inset 3px 0 #5275df;
-}
-
-.student-info {
-    flex: 1;
-    min-width: 0;
-}
-
-.student-info strong,
-.student-info span {
-    display: block;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.student-info strong {
-    color: #334056;
-    font-size: 11px;
-}
-
-.student-info span {
-    margin-top: 4px;
-    color: #9aa5b7;
-    font-size: 9px;
-}
-
-.status {
-    color: #68ae94;
-    font-size: 9px;
-    white-space: nowrap;
-}
-
-.status.attention {
-    color: #d79b2e;
-}
-
-.row-arrow {
-    color: #b7c0ce;
-    font-size: 19px;
-}
-
-.list-footer {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 13px;
-    padding-top: 14px;
-    border-top: 1px solid #f0f2f6;
-    color: #a3acba;
-    font-size: 9px;
-}
-
-.list-footer > span {
-    margin-right: auto;
-}
-
-.pagination {
-    width: 22px;
-    height: 22px;
-    color: #9da8b9;
-    border-radius: 6px;
-    background: transparent;
-    font-size: 9px;
-}
-
-.pagination.active {
-    color: #fff;
-    background: #4169e1;
-}
-
-.empty-list {
-    padding: 30px 10px;
-    color: #9aa5b7;
-    text-align: center;
-    font-size: 11px;
-}
-
-.detail-top {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 22px 24px 19px;
-}
-
-.detail-name {
-    min-width: 0;
-    flex: 1;
-}
-
-.detail-name h2 {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.detail-name > span {
-    display: block;
-    margin-top: 5px;
-    overflow: hidden;
-    color: #9ba5b4;
-    font-size: 9px;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.more-button {
-    align-self: flex-start;
-    padding: 0;
-    color: #9ba7ba;
-    background: none;
-    font-size: 12px;
-}
-
-.tabs {
-    display: flex;
-    gap: 20px;
-    padding: 0 24px;
-    border-bottom: 1px solid #edf0f5;
-}
-
-.tabs button {
-    position: relative;
-    padding: 0 1px 13px;
-    color: #9ca5b5;
-    background: none;
-    font-size: 10px;
-}
-
-.tabs button.active {
-    color: #4169e1;
-    font-weight: 700;
-}
-
-.tabs button.active::after {
-    position: absolute;
-    right: 0;
-    bottom: -1px;
-    left: 0;
-    height: 2px;
-    content: "";
-    border-radius: 2px;
-    background: #4169e1;
-}
-
-.detail-content {
-    padding: 20px 24px 24px;
-}
-
-.mini-stat-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    padding-bottom: 19px;
-    border-bottom: 1px solid #f0f2f6;
-}
-
-.mini-stat-grid div {
-    padding-left: 13px;
-    border-left: 1px solid #edf0f5;
-}
-
-.mini-stat-grid div:first-child {
-    padding-left: 0;
-    border-left: 0;
-}
-
-.mini-stat-grid span,
-.mini-stat-grid strong {
-    display: block;
-}
-
-.mini-stat-grid span {
-    margin-bottom: 7px;
-    color: #9ba5b4;
-    font-size: 9px;
-}
-
-.mini-stat-grid strong {
-    color: #334056;
-    font-size: 12px;
-}
-
-.info-block {
-    padding-top: 18px;
-}
-
-.info-block-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-}
-
-.info-block h3 {
-    margin: 0;
-    color: #435069;
-    font-size: 11px;
-}
-
-.info-block-heading button {
-    padding: 0;
-    color: #4169e1;
-    background: none;
-    font-size: 9px;
-    font-weight: 700;
-}
-
-.goal-highlight {
-    margin: 10px 0 5px;
-    color: #334f9d;
-    font-size: 11px;
-    font-weight: 700;
-}
-
-.muted-copy {
-    margin: 0;
-    color: #9da7b6;
-    font-size: 10px;
-    line-height: 1.55;
-}
-
-.checkin-time {
-    color: #70b697;
-    font-size: 9px;
-}
-
-.progress-line {
-    height: 6px;
-    margin-top: 14px;
-    overflow: hidden;
-    border-radius: 4px;
-    background: #edf1f7;
-}
-
-.progress-line span {
-    display: block;
-    width: 80%;
-    height: 100%;
-    border-radius: 4px;
-    background: linear-gradient(90deg, #708ce9, #90a9f4);
-}
-
-.progress-caption {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 7px;
-    color: #9da7b6;
-    font-size: 9px;
-}
-
-.training-card {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    margin-top: 18px;
-    padding: 13px;
-    border: 1px solid #ebeff5;
-    border-radius: 9px;
-}
-
-.training-card-icon {
-    display: grid;
-    width: 34px;
-    height: 34px;
-    place-items: center;
-    color: #4270e4;
-    border-radius: 9px;
-    background: #eaf0ff;
-}
-
-.training-card div:nth-child(2) {
-    flex: 1;
-}
-
-.training-card strong,
-.training-card span {
-    display: block;
-}
-
-.training-card strong {
-    color: #40506b;
-    font-size: 10px;
-}
-
-.training-card span {
-    margin-top: 5px;
-    color: #a1aaba;
-    font-size: 9px;
-}
-
-.training-card button {
-    color: #8795ab;
-    background: none;
-    font-size: 20px;
-}
-
-.secondary-button {
-    padding: 8px 11px;
-    color: #4169e1;
-    border: 1px solid #dbe4fb;
-    border-radius: 7px;
-    background: #f4f7ff;
-    font-size: 9px;
-    font-weight: 700;
-}
-
-.suggestion-box {
-    display: flex;
-    gap: 10px;
-    margin-top: 14px;
-    padding: 12px;
-    border-radius: 9px;
-    background: #fbf8eb;
-}
-
-.suggestion-icon {
-    color: #dba536;
-}
-
-.suggestion-box strong {
-    color: #705618;
-    font-size: 10px;
-}
-
-.suggestion-box p {
-    margin: 5px 0 8px;
-    color: #9b8962;
-    font-size: 9px;
-    line-height: 1.5;
-}
-
-.small-action {
-    padding: 4px 8px;
-    color: #84651b;
-    border-radius: 5px;
-    background: #f2df9f;
-    font-size: 9px;
-}
-
-.full-width {
-    width: 100%;
-    margin-top: 20px;
-}
-
-.finance-summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-bottom: 18px;
-    border-bottom: 1px solid #f0f2f6;
-}
-
-.finance-summary span,
-.finance-summary strong {
-    display: block;
-}
-
-.finance-summary span {
-    color: #9ca7b7;
-    font-size: 9px;
-}
-
-.finance-summary strong {
-    margin-top: 5px;
-    color: #334056;
-    font-size: 18px;
-}
-
-.finance-badge {
-    padding: 5px 8px;
-    color: #4aaf88;
-    border-radius: 6px;
-    background: #eaf8f2;
-    font-size: 9px;
-    font-weight: 700;
-}
-
-.payment-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 18px 0 5px;
-}
-
-.payment-icon {
-    display: grid;
-    width: 32px;
-    height: 32px;
-    place-items: center;
-    color: #6e87db;
-    border-radius: 8px;
-    background: #eef1ff;
-}
-
-.payment-row div:nth-child(2) {
-    flex: 1;
-}
-
-.payment-row strong,
-.payment-row span {
-    display: block;
-}
-
-.payment-row strong {
-    color: #4a5870;
-    font-size: 10px;
-}
-
-.payment-row span {
-    margin-top: 4px;
-    color: #a4adbb;
-    font-size: 9px;
-}
-
-.appointment-list {
-    margin-top: 4px;
-}
-
-.appointment {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    min-height: 46px;
-    border-bottom: 1px solid #f2f4f7;
-}
-
-.appointment time {
-    width: 36px;
-    color: #9aa5b6;
-    font-size: 9px;
-}
-
-.appointment-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-}
-
-.dot-coral {
-    background: #e99582;
-}
-
-.dot-blue {
-    background: #6c8ee7;
-}
-
-.dot-purple {
-    background: #a38fdd;
-}
-
-.dot-green {
-    background: #69c6a1;
-}
-
-.appointment-copy {
-    flex: 1;
-}
-
-.appointment-copy strong,
-.appointment-copy span {
-    display: block;
-}
-
-.appointment-copy strong {
-    color: #4a5870;
-    font-size: 10px;
-}
-
-.appointment-copy span {
-    margin-top: 3px;
-    color: #a5afbd;
-    font-size: 9px;
-}
-
-.appointment button {
-    color: #bac1cb;
-    background: none;
-}
-
-.done-check {
-    display: grid;
-    width: 16px;
-    height: 16px;
-    place-items: center;
-    color: #68bb99;
-    border-radius: 50%;
-    background: #eaf8f2;
-    font-size: 9px;
-}
-
-.appointment.done {
-    opacity: .7;
-}
-
-.agenda-button {
-    width: 100%;
-    margin-top: 15px;
-    padding: 9px;
-    color: #4169e1;
-    border-radius: 7px;
-    background: #f4f7ff;
-    font-size: 9px;
-    font-weight: 700;
-}
-
-.date-chip {
-    padding: 7px 9px;
-    color: #8793a6;
-    border: 1px solid #e9edf3;
-    border-radius: 6px;
-    background: #fff;
-    font-size: 9px;
-}
-
-.chart-area {
-    display: flex;
-    height: 150px;
-    margin-top: 10px;
-}
-
-.chart-labels {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    width: 28px;
-    padding: 2px 0 21px;
-    color: #b2bac7;
-    font-size: 8px;
-}
-
-.chart {
-    position: relative;
-    flex: 1;
-}
-
-.grid-line {
-    position: absolute;
-    right: 0;
-    left: 3px;
-    border-top: 1px dashed #edf0f5;
-}
-
-.line-1 {
-    top: 4px;
-}
-
-.line-2 {
-    top: 42px;
-}
-
-.line-3 {
-    top: 80px;
-}
-
-.chart-bars {
-    position: absolute;
-    right: 3px;
-    bottom: 0;
-    left: 3px;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-around;
-    height: 122px;
-}
-
-.bar-column {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 8px;
-    width: 26px;
-    height: 100%;
-}
-
-.bar {
-    width: 12px;
-    min-height: 15px;
-    border-radius: 4px 4px 2px 2px;
-    background: #dce5fb;
-}
-
-.bar.active {
-    background: #5d7de2;
-}
-
-.bar-column span {
-    color: #a8b1bf;
-    font-size: 8px;
-}
-
-.chart-legend {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 7px;
-    padding-top: 14px;
-    border-top: 1px solid #f0f2f6;
-    color: #9ca7b5;
-    font-size: 9px;
-}
-
-.chart-legend span {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.legend-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-}
-
-.blue-dot {
-    background: #5d7de2;
-}
-
-.chart-legend strong {
-    color: #43516a;
-    font-size: 14px;
-}
-
-.chart-legend small {
-    color: #a3acb9;
-    font-size: 9px;
-    font-weight: normal;
-}
-
-.modal-backdrop {
-    position: fixed;
-    z-index: 30;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    padding: 20px;
-    background: rgba(16, 24, 39, .55);
-}
-
-.modal-card {
-    width: min(100%, 410px);
-    padding: 25px;
-    border-radius: 14px;
-    background: #fff;
-    box-shadow: 0 22px 70px rgba(12, 25, 56, .25);
-}
-
-.modal-heading {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    margin-bottom: 21px;
-}
-
-.modal-heading h2 {
-    margin: 0;
-    color: #1c2638;
-    font-size: 20px;
-}
-
-.modal-heading button {
-    color: #98a3b4;
-    background: none;
-    font-size: 24px;
-}
-
-.modal-card label {
-    display: block;
-    margin-bottom: 14px;
-    color: #66738a;
-    font-size: 10px;
-    font-weight: 700;
-}
-
-.modal-card input,
-.modal-card select {
-    display: block;
-    width: 100%;
-    margin-top: 6px;
-    padding: 11px 12px;
-    border: 1px solid #e3e8f0;
-    border-radius: 8px;
-    outline: 0;
-    color: #334056;
-    background: #fbfcfe;
-    font-size: 11px;
-}
-
-.form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-}
-
-.full-button {
-    width: 100%;
-    margin-top: 6px;
-}
-
-@media (max-width: 1100px) {
-    .sidebar {
-        width: 220px;
-    }
-
-    .content-area {
-        margin-left: 220px;
-    }
-
-    .topbar {
-        padding: 0 30px;
-    }
-
-    .page-content {
-        padding: 35px 30px 50px;
-    }
-
-    .metric-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .dashboard-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 700px) {
-    .sidebar {
-        left: -252px;
-        width: 252px;
-        transition: left .22s ease;
-    }
-
-    .sidebar.sidebar-open {
-        left: 0;
-    }
-
-    .close-sidebar {
-        display: block;
-    }
-
-    .content-area {
-        margin-left: 0;
-    }
-
-    .topbar {
-        height: 62px;
-        padding: 0 19px;
-    }
-
-    .mobile-menu {
-        display: block;
-        margin-right: 14px;
-        color: #52627b;
-        background: none;
-        font-size: 20px;
-    }
-
-    .top-profile span,
-    .top-profile small {
-        display: none;
-    }
-
-    .page-content {
-        padding: 28px 16px 40px;
-    }
-
-    .page-heading {
-        align-items: flex-start;
-        flex-direction: column;
-        margin-bottom: 24px;
-    }
-
-    .page-heading h1 {
-        font-size: 24px;
-    }
-
-    .page-heading .primary-button {
-        width: 100%;
-    }
-
-    .metric-grid {
-        gap: 10px;
-    }
-
-    .metric-card {
-        min-height: 100px;
-        padding: 14px;
-    }
-
-    .metric-copy strong {
-        font-size: 19px;
-    }
-
-    .status {
-        display: none;
-    }
-
-    .students-panel,
-    .appointments-panel,
-    .activity-panel {
-        padding: 18px 16px;
-    }
-
-    .detail-top {
-        padding: 18px 16px;
-    }
-
-    .tabs {
-        gap: 16px;
-        padding: 0 16px;
-    }
-
-    .detail-content {
-        padding: 17px 16px 20px;
-    }
-
-    .mini-stat-grid div {
-        padding-left: 7px;
-    }
-
-    .mini-stat-grid strong {
-        font-size: 10px;
-    }
-
-    .form-row {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-}
+const API_DEFAULT = "http://127.0.0.1:8000";
+const apiBase = () => (localStorage.getItem("syncfit_api_url") || API_DEFAULT).replace(/\/$/, "");
+const token = () => sessionStorage.getItem("syncfit_token");
+const $ = id => document.getElementById(id);
+const state = { profile: null, students: [], workouts: [], finance: [], report: null, deferredInstall: null };
+const money = value => Number(value || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const dateBR = value => value ? new Date(value + "T12:00:00").toLocaleDateString("pt-BR") : "—";
+function notify(message, type = "success") {
+  const box = $("notice");
+  box.textContent = message;
+  box.className = "notice show " + type;
+  window.clearTimeout(notify.timer);
+  notify.timer = window.setTimeout(() => box.className = "notice", 5000);
+}
+async function api(path, options = {}) {
+  const headers = { "Content-Type": "application/json", ...(token() ? { Authorization: "Bearer " + token() } : {}), ...(options.headers || {}) };
+  let response;
+  try { response = await fetch(apiBase() + path, { ...options, headers }); }
+  catch { throw new Error("Não foi possível conectar à API. Confira se o servidor está ligado e o endereço está correto."); }
+  if (response.status === 401) {
+    sessionStorage.removeItem("syncfit_token");
+    location.href = "login.html";
+    throw new Error("Sua sessão expirou. Entre novamente.");
+  }
+  if (!response.ok) {
+    const body = await response.json().catch(() => ({}));
+    throw new Error(body.detail || "Não foi possível concluir a operação.");
+  }
+  return response.status === 204 ? null : response.json();
+}
+function addCell(row, value, className = "") {
+  const cell = document.createElement("td");
+  cell.textContent = value == null || value === "" ? "—" : String(value);
+  if (className) cell.className = className;
+  row.append(cell);
+  return cell;
+}
+function actionButton(label, action, id, danger = false) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "small-btn" + (danger ? " danger" : "");
+  button.textContent = label;
+  button.addEventListener("click", () => action(id));
+  return button;
+}
+function imc(student) {
+  if (!student.peso || !student.altura) return "—";
+  return (student.peso / (student.altura * student.altura)).toFixed(1).replace(".", ",");
+}
+function fillStudentOptions() {
+  ["workout-student", "workout-filter", "finance-student", "monthly-student"].forEach(id => {
+    const select = $(id);
+    if (!select) return;
+    const current = select.value;
+    const first = id === "workout-filter" ? "Todos os alunos" : id === "finance-student" ? "Sem aluno vinculado" : "Selecione um aluno";
+    select.replaceChildren(new Option(first, ""));
+    state.students.forEach(student => select.add(new Option(student.nome, student.id)));
+    if ([...select.options].some(option => option.value === current)) select.value = current;
+  });
+}
+function renderStudents() {
+  const body = $("students-table");
+  body.replaceChildren();
+  const query = ($("student-search").value || "").toLowerCase();
+  const filtered = state.students.filter(s => [s.nome, s.email, s.telefone, s.objetivo].join(" ").toLowerCase().includes(query));
+  if (!filtered.length) {
+    const row = body.insertRow(); const cell = row.insertCell(); cell.colSpan = 8; cell.className = "empty"; cell.textContent = "Nenhum aluno encontrado."; return;
+  }
+  filtered.forEach(student => {
+    const row = body.insertRow();
+    addCell(row, student.nome);
+    addCell(row, student.idade ? student.idade + " anos" : "—");
+    addCell(row, [student.email, student.telefone].filter(Boolean).join(" · "));
+    addCell(row, student.peso ? student.peso + " kg" : "—");
+    addCell(row, student.altura ? student.altura + " m" : "—");
+    addCell(row, imc(student));
+    addCell(row, student.objetivo);
+    const actions = row.insertCell(); actions.className = "row-actions";
+    actions.append(actionButton("Editar", editStudent, student.id), actionButton("Excluir", deleteStudent, student.id, true));
+  });
+}
+function renderRecent() {
+  const body = $("recent-students"); body.replaceChildren();
+  state.students.slice(0, 5).forEach(student => {
+    const row = body.insertRow();
+    addCell(row, student.nome);
+    addCell(row, student.idade ? student.idade + " anos" : "—");
+    addCell(row, student.objetivo);
+    addCell(row, imc(student));
+    const actions = row.insertCell();
+    actions.append(actionButton("Editar", editStudent, student.id));
+  });
+  if (!state.students.length) { const row = body.insertRow(); const cell = row.insertCell(); cell.colSpan = 5; cell.className = "empty"; cell.textContent = "Cadastre seu primeiro aluno para começar."; }
+}
+function editStudent(id) {
+  const s = state.students.find(item => item.id === id); if (!s) return;
+  $("student-id").value = s.id; $("student-name").value = s.nome; $("student-age").value = s.idade || "";
+  $("student-email").value = s.email || ""; $("student-phone").value = s.telefone || "";
+  $("student-weight").value = s.peso || ""; $("student-height").value = s.altura || ""; $("student-goal").value = s.objetivo || "";
+  $("student-form-title").textContent = "Editar aluno"; $("student-submit").textContent = "Salvar alterações"; $("student-cancel").hidden = false;
+  showView("alunos"); $("student-name").focus();
+}
+function resetStudentForm() {
+  $("student-form").reset(); $("student-id").value = ""; $("student-form-title").textContent = "Cadastrar aluno";
+  $("student-submit").textContent = "Salvar aluno"; $("student-cancel").hidden = true;
+}
+async function deleteStudent(id) {
+  const student = state.students.find(item => item.id === id);
+  if (!confirm("Excluir " + (student?.nome || "este aluno") + "? Os treinos e lançamentos vinculados também serão excluídos.")) return;
+  try { await api("/alunos/" + id, { method: "DELETE" }); notify("Aluno excluído."); await loadData(); }
+  catch (error) { notify(error.message, "error"); }
+}
+function renderWorkouts() {
+  const body = $("workouts-table"); body.replaceChildren();
+  const filter = $("workout-filter").value;
+  const items = state.workouts.filter(w => !filter || String(w.aluno_id) === filter);
+  if (!items.length) { const row = body.insertRow(); const cell = row.insertCell(); cell.colSpan = 5; cell.className = "empty"; cell.textContent = "Nenhum treino cadastrado."; return; }
+  items.forEach(workout => {
+    const student = state.students.find(s => s.id === workout.aluno_id);
+    const row = body.insertRow();
+    addCell(row, workout.nome); addCell(row, student?.nome || "Aluno"); addCell(row, workout.duracao_minutos + " min"); addCell(row, workout.descricao);
+    const actions = row.insertCell(); actions.className = "row-actions";
+    actions.append(actionButton("Editar", editWorkout, workout.id), actionButton("Excluir", deleteWorkout, workout.id, true));
+  });
+}
+function editWorkout(id) {
+  const w = state.workouts.find(item => item.id === id); if (!w) return;
+  $("workout-id").value = w.id; $("workout-student").value = w.aluno_id; $("workout-name").value = w.nome;
+  $("workout-duration").value = w.duracao_minutos; $("workout-description").value = w.descricao || "";
+  $("workout-form-title").textContent = "Editar treino"; $("workout-submit").textContent = "Salvar alterações"; $("workout-cancel").hidden = false;
+  showView("treinos");
+}
+function resetWorkoutForm() {
+  $("workout-form").reset(); $("workout-id").value = ""; $("workout-duration").value = 45;
+  $("workout-form-title").textContent = "Novo treino"; $("workout-submit").textContent = "Salvar treino"; $("workout-cancel").hidden = true;
+}
+async function deleteWorkout(id) {
+  if (!confirm("Excluir este treino?")) return;
+  try { await api("/treinos/" + id, { method: "DELETE" }); notify("Treino excluído."); await loadData(); }
+  catch (error) { notify(error.message, "error"); }
+}
+function renderFinance() {
+  const body = $("finance-table"); body.replaceChildren();
+  const statusFilter = $("finance-status-filter").value;
+  const month = $("finance-month").value;
+  const items = state.finance.filter(item => (!statusFilter || item.status === statusFilter) && (!month || (item.vencimento || "").startsWith(month)));
+  if (!items.length) { const row = body.insertRow(); const cell = row.insertCell(); cell.colSpan = 6; cell.className = "empty"; cell.textContent = "Nenhum lançamento neste filtro."; return; }
+  items.forEach(item => {
+    const row = body.insertRow();
+    addCell(row, dateBR(item.vencimento)); addCell(row, item.descricao);
+    addCell(row, item.tipo, item.tipo === "receita" ? "type-receita" : "type-despesa");
+    addCell(row, money(item.valor));
+    const statusCell = row.insertCell(); const badge = document.createElement("span"); badge.className = "status " + item.status; badge.textContent = item.status; statusCell.append(badge);
+    const actions = row.insertCell(); actions.className = "row-actions";
+    if (item.status !== "pago" && item.status !== "cancelado") actions.append(actionButton("Marcar pago", () => updateFinanceStatus(item.id, "pago"), item.id));
+    actions.append(actionButton("Editar", editFinance, item.id), actionButton("Excluir", deleteFinance, item.id, true));
+  });
+}
+async function updateFinanceStatus(id, status) {
+  try { await api("/financeiro/" + id + "/status?status=" + status, { method: "PATCH" }); notify("Pagamento atualizado."); await loadData(); }
+  catch (error) { notify(error.message, "error"); }
+}
+async function editFinance(id) {
+  const item = state.finance.find(x => x.id === id); if (!item) return;
+  const description = prompt("Descrição:", item.descricao); if (description === null) return;
+  const value = prompt("Valor:", String(item.valor)); if (value === null) return;
+  const due = prompt("Vencimento (AAAA-MM-DD):", item.vencimento || ""); if (due === null) return;
+  const status = prompt("Status: pendente, pago ou cancelado", item.status); if (status === null) return;
+  try {
+    await api("/financeiro/" + id, { method: "PUT", body: JSON.stringify({ aluno_id: item.aluno_id, descricao: description, tipo: item.tipo, valor: Number(value), vencimento: due || null, status }) });
+    notify("Lançamento atualizado."); await loadData();
+  } catch (error) { notify(error.message, "error"); }
+}
+async function deleteFinance(id) {
+  if (!confirm("Excluir este lançamento financeiro?")) return;
+  try { await api("/financeiro/" + id, { method: "DELETE" }); notify("Lançamento excluído."); await loadData(); }
+  catch (error) { notify(error.message, "error"); }
+}
+async function loadReport() {
+  const month = $("report-month").value || new Date().toISOString().slice(0, 7);
+  const [year, m] = month.split("-");
+  try {
+    const report = await api("/relatorios/financeiro?mes=" + Number(m) + "&ano=" + Number(year));
+    state.report = report;
+    $("report-income").textContent = money(report.receitas);
+    $("report-expense").textContent = money(report.despesas);
+    $("report-balance").textContent = money(report.saldo_pago);
+    $("report-pending").textContent = money(report.pendente);
+    const body = $("report-table"); body.replaceChildren();
+    report.lancamentos.forEach(item => {
+      const row = body.insertRow(); addCell(row, dateBR(item.vencimento)); addCell(row, item.descricao);
+      addCell(row, item.tipo); addCell(row, money(item.valor)); addCell(row, item.status);
+    });
+    if (!report.lancamentos.length) { const row = body.insertRow(); const cell = row.insertCell(); cell.colSpan = 5; cell.className = "empty"; cell.textContent = "Sem lançamentos neste período."; }
+  } catch (error) { notify(error.message, "error"); }
+}
+async function loadData() {
+  const [students, workouts, finance, profile, summary] = await Promise.all([
+    api("/alunos"), api("/treinos"), api("/financeiro"), api("/auth/me"), api("/relatorios/resumo")
+  ]);
+  state.students = students; state.workouts = workouts; state.finance = finance; state.profile = profile;
+  $("profile-name").textContent = profile.nome; $("welcome-name").textContent = profile.nome.split(" ")[0];
+  $("avatar").textContent = profile.nome.split(" ").map(x => x[0]).slice(0, 2).join("").toUpperCase();
+  $("metric-alunos").textContent = summary.alunos; $("metric-treinos").textContent = summary.treinos;
+  $("metric-receitas").textContent = money(summary.receitas_pagas); $("metric-despesas").textContent = money(summary.despesas_pagas);
+  $("finance-income").textContent = money(summary.receitas_pagas); $("finance-expense").textContent = money(summary.despesas_pagas);
+  $("finance-receivable").textContent = money(summary.a_receber); $("finance-payable").textContent = money(summary.a_pagar);
+  renderStudents(); renderRecent(); renderWorkouts(); renderFinance(); fillStudentOptions();
+  $("connection-state").textContent = "API conectada"; document.querySelector(".connection-dot").classList.add("online");
+  await loadReport();
+}
+function showView(name) {
+  document.querySelectorAll(".view").forEach(view => view.classList.toggle("active", view.id === "view-" + name));
+  document.querySelectorAll(".nav-link").forEach(button => button.classList.toggle("active", button.dataset.section === name));
+  const labels = { inicio: "Visão geral", alunos: "Alunos", treinos: "Treinos", financeiro: "Financeiro", relatorios: "Relatórios", configuracoes: "Configurações" };
+  $("page-title").textContent = labels[name] || "SyncFit";
+  $("sidebar").classList.remove("open");
+  if (name === "relatorios") loadReport();
+}
+function setDefaultDates() {
+  const month = new Date().toISOString().slice(0, 7);
+  $("finance-month").value = month; $("report-month").value = month;
+  $("finance-due").value = new Date().toISOString().slice(0, 10);
+}
+document.addEventListener("DOMContentLoaded", async () => {
+  if (!token()) { location.href = "login.html"; return; }
+  setDefaultDates();
+  document.querySelectorAll("[data-section]").forEach(button => button.addEventListener("click", () => showView(button.dataset.section)));
+  document.querySelectorAll("[data-go]").forEach(button => button.addEventListener("click", () => showView(button.dataset.go)));
+  $("menu-toggle").addEventListener("click", () => $("sidebar").classList.toggle("open"));
+  $("logout").addEventListener("click", () => { sessionStorage.removeItem("syncfit_token"); location.href = "login.html"; });
+  $("student-search").addEventListener("input", renderStudents);
+  $("student-cancel").addEventListener("click", resetStudentForm);
+  $("workout-cancel").addEventListener("click", resetWorkoutForm);
+  $("workout-filter").addEventListener("change", renderWorkouts);
+  $("finance-month").addEventListener("change", renderFinance);
+  $("finance-status-filter").addEventListener("change", renderFinance);
+  $("report-month").addEventListener("change", loadReport);
+  $("api-url").value = apiBase();
+  $("save-api").addEventListener("click", () => { const value = $("api-url").value.trim().replace(/\/$/, ""); if (!/^https?:\/\//.test(value)) return notify("Informe uma URL válida.", "error"); localStorage.setItem("syncfit_api_url", value); notify("Endereço salvo. Recarregue a página para reconectar."); });
+  $("student-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    const id = $("student-id").value;
+    const data = { nome: $("student-name").value.trim(), idade: $("student-age").value ? Number($("student-age").value) : null, email: $("student-email").value || null, telefone: $("student-phone").value || null, peso: $("student-weight").value ? Number($("student-weight").value) : null, altura: $("student-height").value ? Number($("student-height").value) : null, objetivo: $("student-goal").value || null };
+    try { await api(id ? "/alunos/" + id : "/alunos", { method: id ? "PUT" : "POST", body: JSON.stringify(data) }); notify(id ? "Ficha do aluno atualizada." : "Aluno cadastrado."); resetStudentForm(); await loadData(); }
+    catch (error) { notify(error.message, "error"); }
+  });
+  $("workout-form").addEventListener("submit", async event => {
+    event.preventDefault(); const id = $("workout-id").value;
+    const data = { aluno_id: Number($("workout-student").value), nome: $("workout-name").value.trim(), duracao_minutos: Number($("workout-duration").value), descricao: $("workout-description").value || null };
+    try { await api(id ? "/treinos/" + id : "/treinos", { method: id ? "PUT" : "POST", body: JSON.stringify(data) }); notify(id ? "Treino atualizado." : "Treino cadastrado."); resetWorkoutForm(); await loadData(); }
+    catch (error) { notify(error.message, "error"); }
+  });
+  $("finance-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    const data = { tipo: $("finance-type").value, descricao: $("finance-description").value.trim(), valor: Number($("finance-value").value), vencimento: $("finance-due").value || null, aluno_id: $("finance-student").value ? Number($("finance-student").value) : null, status: $("finance-status").value };
+    try { await api("/financeiro", { method: "POST", body: JSON.stringify(data) }); $("finance-form").reset(); $("finance-due").value = new Date().toISOString().slice(0, 10); notify("Lançamento registrado."); await loadData(); }
+    catch (error) { notify(error.message, "error"); }
+  });
+  $("monthly-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    const data = { aluno_id: Number($("monthly-student").value), valor: Number($("monthly-value").value), dia_vencimento: Number($("monthly-day").value), meses: Number($("monthly-count").value), descricao: "Mensalidade" };
+    try { const created = await api("/mensalidades", { method: "POST", body: JSON.stringify(data) }); $("monthly-form").reset(); $("monthly-day").value = 10; $("monthly-count").value = 12; notify(created.length + " mensalidades geradas."); await loadData(); }
+    catch (error) { notify(error.message, "error"); }
+  });
+  $("export-report").addEventListener("click", () => {
+    if (!state.report) return;
+    const rows = [["Vencimento", "Descrição", "Tipo", "Valor", "Status"], ...state.report.lancamentos.map(x => [x.vencimento || "", x.descricao, x.tipo, x.valor, x.status])];
+    const csv = rows.map(row => row.map(value => '"' + String(value ?? "").replace(/"/g, '""') + '"').join(";")).join("\r\n");
+    const link = document.createElement("a"); link.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" })); link.download = "syncfit-relatorio-" + state.report.ano + "-" + String(state.report.mes).padStart(2, "0") + ".csv"; link.click(); URL.revokeObjectURL(link.href);
+  });
+  try { await loadData(); }
+  catch (error) { $("connection-state").textContent = "API indisponível"; notify(error.message, "error"); }
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  window.addEventListener("beforeinstallprompt", event => { event.preventDefault(); state.deferredInstall = event; $("install-app").hidden = false; });
+  $("install-app").addEventListener("click", async () => { if (!state.deferredInstall) return; state.deferredInstall.prompt(); await state.deferredInstall.userChoice; state.deferredInstall = null; $("install-app").hidden = true; });
+});
