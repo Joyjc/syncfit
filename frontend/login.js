@@ -2,6 +2,7 @@ const API_DEFAULT = "http://127.0.0.1:8000";
 const apiBase = () => (localStorage.getItem("syncfit_api_url") || API_DEFAULT).replace(/\/$/, "");
 let registering = false;
 const $ = id => document.getElementById(id);
+
 function setMode(value) {
   registering = value;
   $("name-field").classList.toggle("hidden", !value);
@@ -15,22 +16,38 @@ function setMode(value) {
   $("password").autocomplete = value ? "new-password" : "current-password";
   $("message").textContent = "";
 }
-document.addEventListener("DOMContentLoaded", () => {\n  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-  localStorage.removeItem("syncfit_token");
+
+document.addEventListener("DOMContentLoaded", () => {
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+
+  // O token de autenticação é mantido na sessionStorage.
+  sessionStorage.removeItem("syncfit_token");
+
   $("switch-mode").addEventListener("click", () => setMode(!registering));
   $("access-form").addEventListener("submit", async event => {
     event.preventDefault();
     const message = $("message");
     const payload = { email: $("email").value.trim(), senha: $("password").value };
-    if (registering) { payload.nome = $("name").value.trim(); payload.telefone = $("phone").value.trim() || null; }
+
+    if (registering) {
+      payload.nome = $("name").value.trim();
+      payload.telefone = $("phone").value.trim() || null;
+    }
+
     $("submit-button").disabled = true;
     message.textContent = registering ? "Criando conta…" : "Entrando…";
+
     try {
       const response = await fetch(apiBase() + (registering ? "/auth/register" : "/auth/login"), {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.detail || "Não foi possível concluir o acesso.");
+
       if (registering) {
         setMode(false);
         $("email").value = payload.email;
@@ -40,7 +57,11 @@ document.addEventListener("DOMContentLoaded", () => {\n  if ("serviceWorker" in 
         location.href = "dashboard.html";
       }
     } catch (error) {
-      message.textContent = error.message === "Failed to fetch" ? "Não foi possível conectar à API. Confira se o backend está iniciado." : error.message;
-    } finally { $("submit-button").disabled = false; }
+      message.textContent = error.message === "Failed to fetch"
+        ? "Não foi possível conectar à API. Confira se o backend está iniciado."
+        : error.message;
+    } finally {
+      $("submit-button").disabled = false;
+    }
   });
 });
